@@ -354,7 +354,8 @@ interface Sheet {
 function parseWorkbook(text: string): Sheet {
   const cells = new Map<string, Val>();
   const formulas = new Map<string, Node>();
-  for (const line of text.split("\n")) {
+  for (let line of text.split("\n")) {
+    if (line.endsWith("\r")) line = line.slice(0, -1);
     if (!line) continue;
     const tab = line.indexOf("\t");
     if (tab < 0) continue;
